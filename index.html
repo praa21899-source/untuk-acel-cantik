@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>A Little Something For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+  --pink: #ff8fb5;
+  --dark: #b34e78;
+  --light: #fff0f5;
+  --text: #795064;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--light);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button { cursor: pointer; font-family: inherit; border: none; }
+
+.script {
+  font-family: 'Pacifico', cursive;
+  color: var(--dark);
+}
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(145deg,#fff0f5,#ffd8e7,#ffeaf2);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 600px;
+  animation: appear 1s ease;
+  z-index: 2;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.tag {
+  background: white;
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--dark);
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Pacifico', cursive;
+  color: #df709a;
+  font-size: clamp(38px,9vw,65px);
+  line-height: 1.4;
+}
+
+.hero p {
+  line-height: 1.9;
+  margin: 20px auto 30px;
+}
+
+.btn {
+  background: var(--pink);
+  color: white;
+  padding: 15px 28px;
+  border-radius: 40px;
+  font-weight: 700;
+  box-shadow: 0 7px 20px #e78cad66;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--dark);
+  transform: translateY(-4px);
+}
+
+.deco {
+  position: absolute;
+  font-size: 32px;
+  animation: float 4s ease-in-out infinite;
+  opacity: .7;
+}
+
+@keyframes float {
+  50% {transform:translateY(-20px) rotate(12deg)}
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  z-index: 30;
+  pointer-events: none;
+  animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+#main { display:none; }
+
+section {
+  padding: 75px 20px;
+  text-align: center;
+}
+
+.title {
+  font-family: 'Pacifico', cursive;
+  color: #df709a;
+  font-size: clamp(28px,6vw,42px);
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #a77d90;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.photo-section { background: white; }
+
+.photo-frame {
+  max-width: 310px;
+  margin: 30px auto;
+  background: white;
+  padding: 12px 12px 35px;
+  transform: rotate(-2deg);
+  box-shadow: 0 10px 30px #d99ab355;
+  border-radius: 5px;
+  transition: .4s;
+}
+
+.photo-frame:hover {
+  transform: rotate(0) scale(1.03);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+  background: #ffe1eb;
+}
+
+.photo-frame p {
+  font-family: 'Pacifico', cursive;
+  margin-top: 15px;
+  color: var(--dark);
+}
+
+.message-section {
+  background: linear-gradient(140deg,#ffe1ec,#fff5f8);
+}
+
+.message-box {
+  max-width: 650px;
+  margin: 25px auto;
+  background: white;
+  padding: 35px 25px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #d99ab333;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.reason-section { background: white; }
+
+.reason-grid {
+  max-width: 750px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.reason {
+  background: #fff0f5;
+  border-radius: 20px;
+  padding: 25px 15px;
+  transition: .3s;
+  line-height: 1.8;
+}
+
+.reason:hover { transform:translateY(-5px); }
+
+.reason span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.reason h3 {
+  color: var(--dark);
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.reason p { font-size: 13px; }
+
+.surprise-section { background: white; }
+
+.surprise-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 40px 20px;
+  background: linear-gradient(145deg,#ffe1ec,#fff0f5);
+  border-radius: 30px;
+}
+
+.surprise-box h2 {
+  font-family: 'Pacifico', cursive;
+  color: var(--dark);
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+#secret {
+  display: none;
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 25px;
+  line-height: 2;
+  animation: appear .7s ease;
+}
+
+footer {
+  text-align: center;
+  background: #ffe1ec;
+  padding: 35px 15px;
+  line-height: 2;
+  color: #a76b83;
+  font-size: 13px;
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 15px;
+  z-index: 40;
+  background: white;
+  color: var(--dark);
+  border: 2px solid #ffc4d8;
+  padding: 12px 18px;
+  border-radius: 40px;
+  box-shadow: 0 5px 18px #d99ab355;
+  font-weight: 700;
+}
+
+@media(max-width:480px) {
+  section { padding: 60px 17px; }
+  .photo-frame img { height: 310px; }
+  .message-box { padding: 25px 20px; }
+  .reason-grid { gap: 10px; }
+  .reason { padding: 20px 10px; }
+}
+
+@media(max-width:340px) {
+  .reason-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK POP ROMANTIS -->
+<audio id="bgMusic" loop preload="none">
+  <source src="music/romantic.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+  ♫ Play Music
+</button>
+
+<!-- PEMBUKA -->
+<header class="hero" id="home">
+
+  <span class="deco" style="top:12%;left:10%">🎀</span>
+  <span class="deco" style="top:20%;right:12%">💗</span>
+  <span class="deco" style="bottom:15%;left:12%">🌷</span>
+  <span class="deco" style="bottom:12%;right:10%">♡</span>
+
+  <div class="hero-content">
+    <div class="tag">A LITTLE GIFT FOR YOU</div>
+
+    <h1>A Little Something For You ♡</h1>
+
+    <p>
+      Hai, kamu! Ada sesuatu kecil yang ingin aku
+      tunjukkan. Tidak mewah, tidak juga sempurna,
+      tapi dibuat dengan sedikit perhatian khusus untukmu. 🌷
+    </p>
+
+    <button class="btn" onclick="openWebsite()">
+      Open Your Gift 💌
+    </button>
+
+    <p style="font-size:12px;margin-top:20px">
+      Made with love, just for you.
+    </p>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- SATU FOTO DIA -->
+  <section class="photo-section">
+
+    <div class="tag">HELLO, PRETTY SOUL ♡</div>
+
+    <h2 class="title">Someone Special 🌷</h2>
+
+    <p class="subtitle">
+      A little page made just for you.
+    </p>
+
+    <div class="photo-frame">
+      <img src="images/foto-dia.jpg" alt="Foto spesial">
+      <p>You're special ♡</p>
+    </div>
+
+    <p>
+      Some people are simply wonderful to know. 💗
+    </p>
+
+  </section>
+
+  <!-- SEMANGAT -->
+  <section class="message-section">
+
+    <h2 class="title">A Message For You 💗</h2>
+
+    <p class="subtitle">
+      A little reminder for your beautiful soul.
+    </p>
+
+    <div class="message-box">
+
+      Hai, kamu!
+
+      <br><br>
+
+      Kalau hari ini terasa berat, jangan lupa
+      kalau kamu sudah berusaha sejauh ini.
+
+      <br><br>
+
+      Tidak apa-apa kalau sesekali merasa lelah.
+      Kamu tidak harus selalu kuat setiap waktu.
+
+      <br><br>
+
+      Percayalah pada dirimu sendiri.
+      Pelan-pelan saja, tidak perlu terburu-buru.
+      Setiap langkah kecil tetap berarti.
+
+      <br><br>
+
+      Semoga semua hal yang sedang kamu perjuangkan
+      bisa menemukan jalan terbaiknya.
+
+      <br><br>
+
+      Tetap semangat, tetap tersenyum,
+      dan jangan pernah lupa bahagia. 🌷
+
+    </div>
+
+  </section>
+
+  <!-- ALASAN DIA SPESIAL -->
+  <section class="reason-section">
+
+    <h2 class="title">Why You're Special 🎀</h2>
+
+    <p class="subtitle">
+      There are little things that make you wonderful.
+    </p>
+
+    <div class="reason-grid">
+
+      <div class="reason">
+        <span>🌷</span>
+        <h3>Your Smile</h3>
+        <p>Senyummu punya cara sendiri untuk membuat hari terasa lebih indah.</p>
+      </div>
+
+      <div class="reason">
+        <span>🦋</span>
+        <h3>Your Personality</h3>
+        <p>Ada sesuatu yang unik dan menarik dari dirimu.</p>
+      </div>
+
+      <div class="reason">
+        <span>☁️</span>
+        <h3>Your Presence</h3>
+        <p>Hal sederhana bisa terasa istimewa ketika ada kamu.</p>
+      </div>
+
+      <div class="reason">
+        <span>💗</span>
+        <h3>Just You</h3>
+        <p>Kamu tidak perlu menjadi orang lain untuk terlihat istimewa.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROMANTIS -->
+  <section class="message-section">
+
+    <h2 class="title">Something From My Heart 💌</h2>
+
+    <div class="message-box">
+
+      Aku mungkin tidak selalu punya kata-kata
+      yang tepat untuk menggambarkan semuanya.
+
+      <br><br>
+
+      Tapi ada satu hal yang ingin aku sampaikan:
+      mengenalmu adalah salah satu hal sederhana
+      yang terasa menyenangkan.
+
+      <br><br>
+
+      Kamu tidak harus sempurna untuk menjadi seseorang
+      yang istimewa.
+
+      <br><br>
+
+      Semoga kamu selalu dikelilingi orang-orang
+      yang tulus, hal-hal baik, dan kebahagiaan
+      yang tidak pernah habis.
+
+      <br><br>
+
+      Keep shining, pretty girl. ♡
+
+    </div>
+  </section>
+
+  <!-- KEJUTAN -->
+  <section class="surprise-section">
+
+    <div class="surprise-box">
+
+      <div style="font-size:50px">🎁</div>
+
+      <h2>One Last Thing...</h2>
+
+      <p style="line-height:1.9;margin-bottom:25px">
+        Sebelum kamu pergi, masih ada satu
+        pesan kecil yang ingin aku berikan.
+      </p>
+
+      <button class="btn" onclick="showSecret()">
+        Open Your Surprise 💗
+      </button>
+
+      <div id="secret">
+
+        <div style="font-size:45px">💌</div>
+
+        <h2>Surprise!</h2>
+
+        Terima kasih sudah menjadi dirimu sendiri.
+
+        <br><br>
+
+        Jangan pernah merasa bahwa dirimu
+        tidak cukup baik.
+
+        <br><br>
+
+        Kamu berharga, kamu istimewa,
+        dan kamu pantas mendapatkan banyak
+        kebahagiaan.
+
+        <br><br>
+
+        Kalau suatu hari kamu merasa dunia
+        sedang tidak ramah, semoga kamu
+        tetap menemukan alasan untuk tersenyum.
+
+        <br><br>
+
+        <b>And remember, someone is wishing
+        the best for you. ♡</b>
+
+        <div style="font-size:35px;margin-top:15px">
+          🌷💗🎀
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div style="font-size:30px">♡ 🎀 ♡</div>
+
+  Made with a little bit of love.
+
+  <br>
+
+  Just for someone special.
+
+  <br>
+
+  © 2026 A Little Something For You
+</footer>
+
+<script>
+
+// BUKA WEBSITE
+let opened = false;
+
+function openWebsite() {
+
+  document.getElementById("home").style.display = "none";
+
+  document.getElementById("main").style.display = "block";
+
+  opened = true;
+
+  window.scrollTo(0,0);
+
+  for(let i=0;i<15;i++) {
+    setTimeout(createHeart,i*150);
+  }
+
+}
+
+// TOMBOL KEJUTAN
+function showSecret() {
+
+  const secret = document.getElementById("secret");
+
+  if(secret.style.display === "block") {
+
+    secret.style.display = "none";
+
+  } else {
+
+    secret.style.display = "block";
+
+    for(let i=0;i<20;i++) {
+      setTimeout(createHeart,i*100);
+    }
+
+  }
+
+}
+
+// ANIMASI HATI
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  const symbols = ["💗","💕","♡","🌸","🎀"];
+
+  heart.className = "heart";
+
+  heart.innerHTML =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  heart.style.left = Math.random()*100+"vw";
+
+  heart.style.fontSize =
+    (15+Math.random()*20)+"px";
+
+  heart.style.animationDuration =
+    (4+Math.random()*4)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),8000);
+
+}
+
+setInterval(()=>{
+  if(opened) createHeart();
+},2000);
+
+// MUSIK
+const music = document.getElementById("bgMusic");
+
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+
+  if(music.paused) {
+
+    music.play().then(()=>{
+
+      musicBtn.innerHTML = "♫ Pause Music";
+
+    }).catch(()=>{
+
+      alert("Musik belum tersedia. Periksa file music/romantic.mp3");
+
+    });
+
+  } else {
+
+    music.pause();
+
+    musicBtn.innerHTML = "♫ Play Music";
+
+  }
+
+}
+
+music.addEventListener("ended",()=>{
+
+  musicBtn.innerHTML = "♫ Play Music";
+
+});
+
+</script>
+
+</body>
+  </html>
+      
